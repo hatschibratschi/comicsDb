@@ -9,7 +9,7 @@ format:
 
 # ToDos
 
-- convert date from 'Settember 2011' to date format
+- use also pictures
 
 # Libs
 
@@ -20,123 +20,12 @@ pacman::p_load(
     , rvest
     , parsermd
     , dplyr
+    , glue
     , stringr
     , lubridate
 )
 source('_source.R')
 stopifnot('bibl-dir not found' = dir.exists(g$dir$bibl))
-```
-
-## functions
-
-```{r functions}
-# get text after all list items
-getListItems = function(x){
-  r = x[startsWith(x, '- ')]
-  r = gsub(pattern = '- ', replacement = '', x = r)
-  r
-}
-
-# get text in html element by xPath
-getTextByXPath = function(html, xPath){
-  htmlElement = html |> html_elements(xpath = xPath)
-  text <- htmlElement |>
-    html_nodes(xpath = ".//text()") |>  # Get all text nodes within the selected element
-    html_text(trim = TRUE)                # Extract text and trim whitespace
-  text
-}
-
-writeMd = function(x, file){
-  print(paste('write to ', file))
-  writeLines(parsermd::as_document(x), file)
-}
-
-getIntestazioneList = function(x, serie = NULL, title, url) {
-  serie = serie
-  series = x[2]
-  # Get volume - value after the last '#' in the string
-  vol = sub(".*#\\s*", "", series)
-  # Remove everything after the last '#' from series
-  series = trimws(sub("#[^#]*$", "", series))
-  date = x[8]
-  editor = x[6]
-  list(
-      serie = serie
-    , series = series
-    , title = title
-    , vol = vol
-    , date = date
-    , editor = editor
-    , url = url
-  )
-}
-
-getPersonList = function(x){
-  d = data.table(
-    name = x[seq(from = 1, to = length(x), by = 2)]
-    , type = x[seq(from = 2, to = length(x), by = 2)]
-    )
-  # format typ - remove bad characters
-  d[, type := gsub(".*\\(([^)]+)\\).*", "\\1", type)]
-  # to avoid same type-names, add the number to each multiple type
-  d[, `:=` (c = seq_len(.N), n = .N), by = .(type)]
-  # add number to each multiple type greater than 1
-  d[n > 1 & c > 1, type := paste(type, c)]
-  # as.list(d[,.(type, name)])
-  setNames(d$name, d$type)
-}
-
-getInfosForUrl = function(url){
-
-  if(FALSE) url = urlsToDo[1]
-  print(paste(Sys.time(), 'read from url', url))
-  html = read_html(url)
-  
-  intestazione = getTextByXPath(html = html, xPath = '//*[@id="intestazione"]')
-  
-  alboita_dettagli = getTextByXPath(html = html, xPath = '//*[@id="maintext_albo"]/div[1]/div[1]') # diabolik
-  # sinossi = getTextByXPath(html = html, xPath = '//*[@id="maintext_albo"]/div[1]/div[2]')
-  
-  # tex
-  if(length(alboita_dettagli) == 0){
-    print('found 2. column in maintext_albo')
-    alboita_dettagli = getTextByXPath(html = html, xPath = '//*[@id="maintext_albo"]/div[2]/div[1]') # tex
-    personList = alboita_dettagli[4:length(alboita_dettagli)]
-  }
-
-  serie = alboita_dettagli[1]
-  title = alboita_dettagli[2]
-
-  isCollection = checkCollection(html)
-
-  personList = getPersonList(alboita_dettagli[4:length(alboita_dettagli)])
-  
-  infos = getIntestazioneList(intestazione, serie, title, url)
-  infos = c(infos, personList)
-  infos
-}
-
-writeInfoToMd = function(info){
-  dirSerie = file.path(g$dir$bibl, info$serie)
-  if(!dir.exists(dirSerie)) dir.create(dirSerie)
-    
-    ast = rmd_ast(list(
-      rmd_yaml(info)
-  ))
-  
-  file = file.path(dirSerie, paste0(info$title, '_', info$vol, '.md'))
-  print(paste(Sys.time(), 'write vol', info$vol, 'to file', file))
-  writeMd(ast, file)
-}
-
-checkCollection = function(html){
-  # check for collection
-  collectionRaw = getTextByXPath(html = html, xPath = '//*[@id="maintext_albo"]')
-  collectionN = length(collectionRaw[collectionRaw == serie]) - 1
-  r = ifelse(collectionN > 1, TRUE, FALSE)
-  if(r) print(paste('collection with', collectionN, 'elements found'))
-  r
-}
 ```
 
 # Check for new Urls in comixList
@@ -160,12 +49,20 @@ urlsDone = lapply(md, function(x) x[[1]]@yaml$url) |>
 
 urlsToDo = setdiff(urls, urlsDone)
 urlsToDo
+
+if(FALSE){
+  urlsToDo = 'https://www.comicsbox.it/albo/DMAS_013'
+}
 ```
 
 # comicsbox.it
 
 ```{r loadFromWeb}
 infos = lapply(urlsToDo, getInfosForUrl)
+# convert collections in the list to list elements in the first level
+infos = unlist(infos, recursive = FALSE)
 infos
+
+# save all infos to markdown files
 r = lapply(infos, writeInfoToMd)
 ```
