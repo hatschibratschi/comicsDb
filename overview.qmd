@@ -1,5 +1,5 @@
 ---
-title: "Overview"
+title: "Comix md db"
 format: 
   commonmark:
     code-link: true
@@ -23,6 +23,7 @@ pacman::p_load(
     , glue
     , stringr
     , lubridate
+    , urltools
 )
 source('_source.R')
 stopifnot('bibl-dir not found' = dir.exists(g$dir$bibl))
@@ -31,34 +32,19 @@ stopifnot('bibl-dir not found' = dir.exists(g$dir$bibl))
 # Check for new Urls in comixList
 
 ```{r checkNewUrls}
-md = parsermd::parse_rmd(g$file$comixList)
-t = rmd_select(md, by_section(c("My Comix list", "comicsbox.it")), keep_yaml = FALSE)
-urls = getListItems(as_document(t))
-
-mdFiles = list.files(g$dir$bibl, full.names = TRUE, pattern = '*.md$', recursive = TRUE)
-
-# get all files as md-objects in a list
-md = lapply(mdFiles, parsermd::parse_rmd)
-# filter all md-objects that have a url in the yaml-header
-containsUrl = lapply(md, function(x){
-  any(class(x[[1]]) == 'rmd_yaml') && !is.null(x[[1]]@yaml$url)
-})
-md = md[unlist(containsUrl)]
-urlsDone = lapply(md, function(x) x[[1]]@yaml$url) |> 
-  unlist()
-
-urlsToDo = setdiff(urls, urlsDone)
-urlsToDo
+(urls = getMissingUrls())
+(urls = getAllUrls())
 
 if(FALSE){
-  urlsToDo = 'https://www.comicsbox.it/albo/DMAS_013'
+  (url = urls[44])
+  infos = getInfosForUrl(url)
 }
 ```
 
 # comicsbox.it
 
 ```{r loadFromWeb}
-infos = lapply(urlsToDo, getInfosForUrl)
+infos = lapply(urls, getInfosForUrl)
 # convert collections in the list to list elements in the first level
 infos = unlist(infos, recursive = FALSE)
 infos

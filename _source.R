@@ -2,6 +2,9 @@ g = list(
   dir = list(
     bibl = '~/Library/Mobile Documents/iCloud~md~obsidian/Documents/projekte/Bibliothek'
   )
+  , vars = list(
+    obsidianLibName = 'Bibliothek'
+  )
 )
 g$file = list(
   comixList = file.path(g$dir, 'comixList.md')
@@ -20,6 +23,35 @@ convertItDate = function(x){
   dmy(paste("01", x))
 }
 
+getAllUrls = function(){
+  # load md file
+  md = parsermd::parse_rmd(g$file$comixList)
+  # filter header if needed
+  # md = rmd_select(md, by_section(c("My Comix list", "comicsbox.it")), keep_yaml = FALSE)
+  urls = getListItems(as_document(md))
+  urls
+}
+
+# load urls that are not scraped
+getMissingUrls = function(){
+  urls = getAllUrls()
+
+  mdFiles = list.files(g$dir$bibl, full.names = TRUE, pattern = '*.md$', recursive = TRUE)
+
+  # get all files as md-objects in a list
+  md = lapply(mdFiles, parsermd::parse_rmd)
+  # filter all md-objects that have a url in the yaml-header
+  containsUrl = lapply(md, function(x){
+    any(class(x[[1]]) == 'rmd_yaml') && !is.null(x[[1]]@yaml$url)
+  })
+  md = md[unlist(containsUrl)]
+  urlsDone = lapply(md, function(x) x[[1]]@yaml$url) |> 
+    unlist()
+
+  urlsToDo = setdiff(urls, urlsDone)
+  urlsToDo
+}
+
 # get text after all list items
 getListItems = function(x){
   r = x[startsWith(x, '- ')]
@@ -32,7 +64,7 @@ writeMd = function(x, file){
   writeLines(parsermd::as_document(x), file)
 }
 
-getIntestazioneList = function(x, serie = NULL, title, url, collection) {
+getIntestazioneList = function(x, serie = NULL, title, url, collection, image) {
   serie = serie
   series = x[2]
   # Get volume - value after the last '#' in the string
@@ -50,6 +82,7 @@ getIntestazioneList = function(x, serie = NULL, title, url, collection) {
     , date = date
     , editor = editor
     , url = url
+    , image = image
   )
 }
 
@@ -141,9 +174,10 @@ getInfosForUrl = function(url){
     collection = ''
     personList = getPersonList(alboita_dettagli[4:length(alboita_dettagli)])
     
-    infos = getIntestazioneList(intestazione, serie, title, url, collection)
+    infos = getIntestazioneList(intestazione, serie, title, url, collection, image = getImages(html, url)[[1]])
     infos = list(c(infos, personList))
   }
+  # add image
   infos
 }
 
@@ -158,4 +192,45 @@ writeInfoToMd = function(info){
   file = file.path(dirSerie, paste0(info$title, '_', info$vol, '.md'))
   print(paste(Sys.time(), 'write vol', info$vol, 'to file', file))
   writeMd(ast, file)
+}
+
+# save image and return image link
+getImages = function(html, url, img_dir = 'images'){
+
+  # Extract img tags with src starting with '/cover/'
+  img_srcs <- html %>%
+    html_nodes("img[src^='/cover/']") %>%
+    html_attr("src")
+
+  # # main img
+  # element = html |> html_elements(xpath = '//*[@id="col-left-albo"]')
+  # # element = html |> html_elements(xpath = '//*[@id="maintext_albo"]/div[1]') # img in table
+  # img_link <- element |> html_element("img") |> html_attr("src")
+
+  imgLinks = lapply(img_srcs, function(img_link){
+
+    if(startsWith(img_link, '/')){
+      img_link = substr(img_link, 2, str_length(img_link))
+    }
+
+    imageUrl = getDomainUrl(url)
+    path(imageUrl) = img_link
+
+    destfile = file.path(g$dir$bibl, img_dir, img_link)
+    if(!file.exists(destfile)){
+      print(paste('download and save file', img_link))
+      if(!dir.exists(dirname(destfile))) dir.create(dirname(destfile), recursive = TRUE)
+      download.file(url = imageUrl, destfile = destfile)
+    }
+    file.path(g$vars$obsidianLibName, img_dir, img_link)
+  })
+  imgLinks
+}
+
+getDomainUrl = function(x){
+  # Extract the domain
+  domain <- domain(x)
+  # Construct the full domain URL
+  full_domain_url <- paste0("https://", domain)
+  full_domain_url
 }
