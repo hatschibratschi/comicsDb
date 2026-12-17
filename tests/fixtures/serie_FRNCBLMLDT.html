@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="it" xmlns="http://www.w3.org/1999/xhtml" class="no-js">
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7; IE=EmulateIE9">
+<meta charset="UTF-8">
+
+<meta name="title" content="Il Francobollo Maledetto :: ComicsBox">
+<meta name="description" content="Albo omaggio allegato a &lt;a href=DYLANDOG_478&gt;
+Dylan Dog # 478&lt;/a&gt;, realizzato in collaborazione con Poste Italiane.">
+<meta name="keywords" content="comics, superheroes, marvel comics, dc comics, comics database, marvel universe, Spiderman, X-Men, Iron Man, Captain America, Batman.">
+<meta name="google-site-verification" content="9D7fiyfCAkGYbXDHazhOzQHfez4LlOwiOy5Hkh6QOmY">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<meta name="rating" content="general">
+<meta name="classification" content="comunication">
+<meta name="document-classification" content="regional europe">
+<meta name="language" content="Italian it">
+<meta name="owner" content="ComicsBox (c) 2011">
+<meta name="property" content="ComicsBox">
+<meta name="copyright" content="Copyright &amp; copy 2011 ComicsBox">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="shortcut icon" href="/images/favicon.gif">
+<link rel="icon" type="image/gif" href="/images/favicon.gif">
+
+<meta property="og:url" content="https://www.comicsbox.it/serie/FRNCBLMLDT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Il Francobollo Maledetto :: ComicsBox">
+<meta property="og:description" content="Albo omaggio allegato a &lt;a href=DYLANDOG_478&gt;
+Dylan Dog # 478&lt;/a&gt;, realizzato in collaborazione con Poste Italiane.">
+<meta property="og:image" content="">
+<meta property="fb:admins" content="">
+<meta property="fb:app_id" content="1655637844725136">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@comicsboxit">
+<meta name="twitter:title" content="Il Francobollo Maledetto :: ComicsBox">
+<meta name="twitter:description" content="Albo omaggio allegato a &lt;a href=DYLANDOG_478&gt;
+Dylan Dog # 478&lt;/a&gt;, realizzato in collaborazione con Poste Italiane.">
+<meta name="twitter:image" content="">
+
+<link rel="canonical" href="https://www.comicsbox.it/serie/FRNCBLMLDT">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js" type="text/javascript"></script>
+
+<link rel="stylesheet" type="text/css" href="/css/style2026.css">
+<script src="/js/function_cb.js"></script>
+<script src="/js/detectmobilebrowser.js"></script>
+
+<script type="text/javascript">
+if (jQuery.browser && jQuery.browser.mobile) {
+    document.write('<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">');
+} else {
+    document.write('<meta name="viewport" content="width=1134">');
+}
+</script>
+
+<link rel="stylesheet" href="/css/menu_ult.css">
+<script src="/css/menu.js"></script>
+
+<link rel="stylesheet" href="/css/table.css">
+<script src="/js/script-alphabet.js"></script>
+
+<link href="https://fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700|Open+Sans:400,300,600,700,800,300italic,400italic,600italic,700italic,800italic|Open+Sans+Condensed:300,700|Fira+Sans+Extra+Condensed:500" rel="stylesheet" type="text/css" />
+
+<script src="/loginsystem/login_panel/js/slide.js" type="text/javascript"></script>
+<link rel="stylesheet" type="text/css" href="/loginsystem/login_panel/css/slide_ult.css?v=1794570126" media="screen" />
+
+
+
+<link rel="stylesheet" type="text/css" href="/js/jquery.fancybox.min.css">
+<script type="text/javascript" src="/js/jquery.fancybox.min.js"></script>
+
+
+<title>Il Francobollo Maledetto :: ComicsBox</title>
+</head>
+
+<body>
+
+<div class="row" id="header-top">
+    <section class="container top">
+        <script type="text/javascript">
+$(document).ready(function () {
+    $(document).on('click', '#Register', function (e) {
+        e.preventDefault();
+        var str = $('#register_form').serialize();
+        $.ajax({
+            type: 'POST',
+            url: '/loginsystem/register.php',
+            data: str,
+            success: function (msg) {
+                if (!msg || msg.length === 0) {
+                    $('.registration_error').html('Ti &eacute; stata inviata una email per completare la registrazione!').fadeIn().delay(3000).slideUp();
+                } else {
+                    $('.registration_error').html(msg).fadeIn().delay(3000).slideUp();
+                }
+                $('div#panel').delay(5000).slideUp();
+                $('#toggle a').delay(5000).toggle();
+            },
+            error: function (xhr) {
+                var msg = xhr.responseText || 'Richiesta non valida. Ricarica la pagina e riprova.';
+                $('.registration_error').html(msg).fadeIn();
+            }
+        });
+        return false;
+    });
+
+    $(document).on('click', '#submit', function (e) {
+        e.preventDefault();
+        var str = $('#login_form').serialize();
+        $.ajax({
+            type: 'POST',
+            url: '/loginsystem/process.php',
+            data: str,
+            success: function (msg) {
+                $('.login_error').html(msg && msg.length ? msg : 'Connessione avvenuta, redirecting...')
+                    .fadeIn().delay(5000).fadeOut(function () {
+                        window.location.replace('/serie/FRNCBLMLDT');
+                    });
+            }
+        });
+        return false;
+    });
+
+    $(document).on('click', '#rec_submit', function (e) {
+        e.preventDefault();
+        var str = $('#recupera_pass_form').serialize();
+        $.ajax({
+            type: 'POST',
+            url: '/loginsystem/process.php',
+            data: str,
+            success: function (msg) {
+                $('.login_error').html(msg && msg.length ? msg : 'Success, redirecting...')
+                    .fadeIn().delay(5000).fadeOut(function () {
+                        window.location.replace('/serie/FRNCBLMLDT');
+                    });
+            }
+        });
+        return false;
+    });
+
+    $('#left_scambio>div').css('position', 'relative').not(':first').hide();
+    $('#left_scambio>div>a').click(function () {
+        $('#left_scambio>div').fadeOut(500).filter(this.hash).fadeIn(500);
+        return false;
+    });
+
+    var panelLoaded = false;
+    function loadPanelContent(forceReload) {
+        if (panelLoaded && !forceReload) return;
+        $('#panel_left_wrap').html('<div class="panel_loading">Caricamento...</div>');
+        $('#panel_right_wrap').html('<div class="panel_loading">Caricamento...</div>');
+
+        $.ajax({
+            url: '/loginsystem/panel_content.php',
+            cache: false,
+            success: function (html) {
+                var $tmp = $('<div>').html(html);
+                var left = $tmp.find('#panel-left').html();
+                var right = $tmp.find('#panel-right').html();
+                $('#panel_left_wrap').html(left ? left : '');
+                $('#panel_right_wrap').html(right ? right : '');
+                panelLoaded = true;
+            },
+            error: function () {
+                $('#panel_left_wrap').html('Errore nel caricamento.');
+                $('#panel_right_wrap').html('');
+            }
+        });
+    }
+
+    $('#open').click(function () {
+        loadPanelContent(false);
+    });
+
+    });
+</script>
+<div id="toppanel">
+    <div style="height: 280px" id="panel" class="logged-out">
+        <div class="content clearfix">
+            <div class="left" id="panel_left_wrap">
+                <div class="panel_loading">Caricamento...</div>
+            </div>
+
+            <div class="centro">
+                                    <div id="left_scambio" style="width:280px">
+                        <div id="div_log">
+                            <h3>Login</h3>
+                            <form id="login_form" action="" method="POST">
+                                <div class="login_error" style="display:none; width:280px"></div>
+                                <label class="grey" for="username">Username:</label>
+                                <input class="field" type="text" name="user" id="username" size="23" value="">
+                                                                <label class="grey" for="password">Password:</label>
+                                <input class="field" type="password" name="pass" id="password" size="23" value="">
+                                                                <label><input name="remember" type="checkbox" checked="checked" >&nbsp;Remember me</label>
+                                <div class="clear"></div>
+                                <div style="margin: 15px 0 5px 0;"><a href="/loginsystem/recupera_pass.php">Dimenticata la Password?</a></div>
+                                <input type="hidden" name="sublogin" value="1">
+                                <input type="submit" value="Login" class="bt_login" id="submit">
+                            </form>
+                            <br><br><br>
+                        </div>
+
+                        <div id="div_recupera_pass" style="width:280px">
+                            <h3>Recupera password</h3>
+                            <form id="recupera_pass_form" action="/loginsystem/process.php" method="POST">
+                                <div class="login_error" style="display:none; width:280px"></div>
+                                <label class="grey" for="forgot_username">Username:</label>
+                                <input class="field" type="text" name="user" id="forgot_username" size="23" value="">
+                                <label class="grey" for="forgot_email">Email:</label>
+                                <input class="field" type="email" name="email" id="forgot_email" size="23" value="">
+                                <input type="hidden" name="subforgot" value="1">
+                                <input type="hidden" name="csrf" value="d921a920dcf6bf0d6216fc8882d9484d08dabae06c389603c2af336b19f0a64f">
+                                <input class="bt_login" type="submit" value="Recupera" id="rec_submit">
+                            </form>
+                            <br><br><br>
+                            [<a href="#div_log">torna indietro</a>]
+                        </div>
+                    </div>
+                            </div>
+
+                            <div class="logindesk"><span style="color: red">ATTENZIONE</span>:Per registrarsi su Comicsbox collegati da un computer desktop o tablet</div>
+            
+            <div class="right" id="panel_right_wrap">
+                <div class="panel_loading">Caricamento...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab">
+        <ul class="login">
+            <li class="left">&nbsp;</li>
+            <li>Ciao Guest!</li>
+            <li class="sep">|</li>
+            <li id="toggle">
+                <a id="open" class="open" href="#">Log In | Registrati</a>
+                <a id="close" style="display: none;" class="close" href="#">Chiudi pannello</a>
+            </li>
+            <li class="right">&nbsp;</li>
+        </ul>
+    </div>
+</div>
+    </section>
+
+    <header class="container nopadding">
+        <div class="row" style="margin: 0">
+            <div class="col-md-12 nopadding">
+                <div id="logo"><img src="/images/comicsbox_logo.png" alt="ComicsBox"></div>
+                <div id="logo_m"><img src="/images/comicsbox_logoH.png" alt="ComicsBox"></div>
+                <div id="leaderboard">
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                    <ins class="adsbygoogle"
+                         style="display:inline-block;width:728px;height:90px"
+                         data-ad-client="ca-pub-7930095913857200"
+                         data-ad-slot="3252444528"></ins>
+                    <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var leaderboard = document.getElementById('leaderboard');
+                        if (!leaderboard) return;
+
+                        var ad = leaderboard.querySelector('ins.adsbygoogle');
+                        if (!ad) return;
+
+                        function checkAdStatus() {
+                            var status = ad.getAttribute('data-ad-status');
+
+                            if (status === 'unfilled') {
+                                leaderboard.style.display = 'none';
+                            } else {
+                                leaderboard.style.display = '';
+                            }
+                        }
+
+                        var observer = new MutationObserver(checkAdStatus);
+
+                        observer.observe(ad, {
+                            attributes: true,
+                            attributeFilter: ['data-ad-status']
+                        });
+
+                        checkAdStatus();
+                    });
+                </script>
+
+            </div>
+        </div>
+    </header>
+</div>
+
+<div class="row" id="header-bottom" style="padding: 7px 0;">
+    <section class="container top" style="padding: 0">
+        <div id="barra-menu">
+            <div id="menu">
+                <ul>
+                    <li><a title="Home"  href="/">Home</a></li>
+
+                    <li><a title="Serie italiane" class="active" href="#">Serie italiane</a>
+                        <ul>
+                            <li><a title="Elenco alfabetico" href="/serieitaliane">Elenco alfabetico</a></li>
+                            <li><a title="Elenco editore" href="/serieitaliane-editore">Elenco editore</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a title="Serie straniere"  href="#">Serie straniere</a>
+                        <ul>
+                            <li><a title="Comics USA" href="/comicsusa">Comics USA</a></li>
+                            <li><a title="Bande dessinée" href="/bandedessinee">Bande dessinée</a></li>
+                            <li><a title="Manga" href="/manga">Manga</a></li>
+                            <li><a title="Altri paesi" href="/altripaesi">Altri paesi</a></li>
+                        </ul>
+                    </li>
+
+                                    </ul>
+            </div>
+        </div>
+
+        <form action="/search.php" method="get" name="search" id="ui_element" class="sb_wrapper">
+            <input class="sb_input" type="text" id="searchField" name="stringa" autocomplete="off">
+            <input class="sb_search" type="submit" value="" id="search_bt"/>
+            <ul class="sb_dropdown" style="display:none;">
+                <li><label title="Serie, albi o volumi italiani"><input type="radio" name="criterio" class="input_radio" id="s_ita" value="ita" checked="checked" />&nbsp;Serie, volumi e albi italiani</label></li>
+                <li><label title="Serie originali straniere"><input type="radio" name="criterio" class="input_radio" id="s_originali" value="originali" />&nbsp;Serie, volumi e albi stranieri</label></li>
+                <li><label title="Autore e artista"><input type="radio" name="criterio" class="input_radio" id="s_autore" value="autore" />&nbsp;Autore</label></li>
+            </ul>
+        </form>
+    </section>
+</div>
+<section class="container">
+    <div class="row main">
+        <div id="pagehead_serie_lista">
+            <div id="info_title">
+                <span class="titleserie">Il Francobollo Maledetto</span><br>
+                <span class="titlecasa">
+                    Sergio Bonelli Editore                                                        </span>
+            </div>
+        </div>
+
+        <div id="page">
+            <div id="info_title_mob">
+                <span class="titleserie">Il Francobollo Maledetto</span><br>
+                <span class="titlecasa">
+                    Sergio Bonelli Editore                                                        </span>
+            </div>
+
+            <div id="containerinfo">
+                                <div id="container_cover_serie">
+                    <img                        src="/cover/FRNCBLMLDT_001.jpg"
+                        alt="Il Francobollo Maledetto">
+                </div>
+
+                <div id="containerinfo_dettagli">
+                    <div id="logoeditore"><div align="right"></div></div>
+                    <div id="funzioni_serie">
+                                                <div style="float:right; padding-top: 2px;"></div>
+                    </div>
+
+                    <div id="info_dettagli1">
+                        <span class="dettagli_corsivo">anno inizio serie:</span> 2026<br>
+                        <span class="dettagli_corsivo">numeri rilasciati:</span> 1-1<br>
+                        <span class="dettagli_corsivo">numeri catalogati:</span> 1<br>
+                        <span class="dettagli_corsivo">formato:</span> spillato<br>
+                        <span class="dettagli_corsivo">nazione:</span> Italia<br>
+                        <span class="dettagli_corsivo">tipologia:</span> albo promozionale                    </div>
+
+                    <div class="dettagli_testo">Albo omaggio allegato a <a href="DYLANDOG_478">
+Dylan Dog # 478</a>, realizzato in collaborazione con Poste Italiane.</div>
+                    <div id="row_bottom"></div>
+                </div>
+            </div>
+
+                            <div id="lista" class="table-grid">
+                    <table id="lista-table" class="albi gray">
+                        <thead>
+                        <tr>
+                            <th class="col5 center"><label>Nr</label></th>
+                            <th class="col30 left"><label>Serie/Numero</label></th>
+                            <th class="col49 left"><label>titolo</label></th>
+                            <th class="col8 left"><label>data</label></th>
+                                                    </tr>
+                        </thead>
+
+                        
+                                                <tr>
+                            <td valign="top" class="center"><a href="/albo/FRNCBLMLDT_001">1</a></td>
+                            <td valign="top">
+                                <span style="text-transform: uppercase" class="title2">
+                                    <a href="/albo/FRNCBLMLDT_001">Il Francobollo Maledetto</a>
+                                </span>
+                            </td>
+                            <td valign="top"></td>
+                            <td valign="top">Jun 2026</td>
+
+                                                    </tr>
+                                            </table>
+                </div>
+            
+                    </div>
+    </div>
+</section>
+
+<script type="text/javascript">
+$(document).ready(function () {
+    function cb_ok(msg) {
+        msg = $.trim(msg || '');
+        return msg === '' || msg === 'OK' || msg === '1';
+    }
+
+    function cb_error_message(xhr) {
+        if (xhr && xhr.status === 403) {
+            return 'Sessione scaduta o richiesta non valida. Ricarica la pagina e riprova.';
+        }
+        return 'Operazione non riuscita. Riprova tra poco.';
+    }
+
+    function cb_show_error($form, message) {
+        $form.find('.js-action-notice').stop(true, true).text(message).fadeIn();
+    }
+
+    function cb_set_busy($form, busy) {
+        $form.find('button').prop('disabled', busy);
+    }
+
+    function cb_set_library_state($form, active) {
+        $form.attr('data-active', active ? '1' : '0');
+        $form.find('.js-library-add').toggle(!active);
+        $form.find('.js-library-remove').toggle(active);
+    }
+
+    function cb_submit_library($button, action) {
+        var $form = $button.closest('form');
+        if ($form.length === 0) {
+            return;
+        }
+
+        $form.find('.js-action-notice').stop(true, true).hide().text('');
+        cb_set_busy($form, true);
+        $.ajax({
+            type: 'POST',
+            url: '/library_user.php',
+            data: $form.serialize() + '&action=' + encodeURIComponent(action),
+            success: function (msg) {
+                if (cb_ok(msg)) {
+                    cb_set_library_state($form, action === '1');
+                } else {
+                    cb_show_error($form, 'Il server non ha confermato l\'operazione. Ricarica la pagina e riprova.');
+                }
+            },
+            error: function (xhr) {
+                cb_show_error($form, cb_error_message(xhr));
+            },
+            complete: function () {
+                cb_set_busy($form, false);
+            }
+        });
+    }
+
+    $('.add_lib').click(function () {
+        cb_submit_library($(this), '1');
+        return false;
+    });
+
+    $('.delete_lib').click(function () {
+        cb_submit_library($(this), '2');
+        return false;
+    });
+
+    $('.addserie').click(function () {
+        var $button = $(this);
+        var $form = $button.closest('form');
+        var $notice = $('.notificaserie');
+
+        $notice.stop(true, true).hide().text('');
+        $button.prop('disabled', true);
+
+        $.ajax({
+            type: 'POST',
+            url: '/library_user.php',
+            data: $form.serialize() + '&action=3',
+            success: function (msg) {
+                if (cb_ok(msg)) {
+                    $('.aggiungiserie').hide();
+                    $notice.text('Aggiunta serie').fadeIn().delay(1000).fadeOut(function () {
+                        window.location.reload();
+                    });
+                } else {
+                    $notice.text('Il server non ha confermato l\'operazione. Ricarica la pagina e riprova.').fadeIn();
+                }
+            },
+            error: function (xhr) {
+                $notice.text(cb_error_message(xhr)).fadeIn();
+            },
+            complete: function () {
+                $button.prop('disabled', false);
+            }
+        });
+        return false;
+    });
+});
+</script>
+
+<div class="row footer-top" style="margin:0; display:block;">
+    <footer class="container">
+        <div class="row">
+            <div class="col-md-10" style="margin:50px 0;">
+                <p>Database italiano di fumetti e comics americani. Archivio, notizie, recensioni e sinossi. Gestionale per catalogare la tua collezione di fumetti on-line.</p>
+
+                <p>Tutti i diritti sui contenuti di questo sito (nomi, immagini, testi ed altro) sono di propriet&agrave; dei rispettivi autori e/o case editrici, sotto la tutela delle leggi internazionali sul copyright/trademark.<br>
+                Il sito comicsbox.it &egrave; totalmente privo di scopi di lucro da parte degli autori e degli eventuali collaboratori.<br>
+                Lo scopo &egrave; puramente amatoriale e perci&ograve; non &egrave; assolutamente affiliato o dipendente da alcun editore.</p>
+
+                <p>Per informazioni, contatti e collaborazioni <a href="mailto:info@comicsbox.it">info@comicsbox.it</a></p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-24475638-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-24475638-2');
+  gtag('config', 'UA-24475638-2', { 'anonymize_ip': true });
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@ when it is a collection (then the page subtitle is the collection's name).
 from __future__ import annotations
 
 import re
+import threading
+import time
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -19,6 +21,14 @@ TIMEOUT = 30
 
 CODE_RE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 URL_RE = re.compile(r"^(?:https?://)?(?:www\.)?comicsbox\.it/albo/([A-Za-z0-9_.\-]+)/?(?:[?#].*)?$", re.I)
+SERIES_RE = re.compile(
+    r"^(?:https?://)?(?:www\.)?comicsbox\.it/(?:serie/([A-Za-z0-9_.\-]+)/?|serie\.php\?serie=([A-Za-z0-9_.\-]+)[^#]*)(?:#.*)?$",
+    re.I,
+)
+PER_PAGE = 50  # issues per series page on comicsbox.it
+MIN_GAP = 2.0  # seconds between any two requests from this app
+_gap_lock = threading.Lock()
+_last_request = 0.0
 COVER_RE = re.compile(r"^/cover/([A-Za-z0-9_.\-]+\.(?:jpe?g|png|gif|webp))$", re.I)
 
 MONTHS = {
@@ -71,6 +81,22 @@ def normalize(text: str) -> str | None:
     if CODE_RE.match(text) and "_" in text:
         return text.upper()
     return None
+
+
+def normalize_series(text: str) -> str | None:
+    """A comicsbox series URL (/serie/CODE or serie.php?serie=CODE) → the series code, else None."""
+    m = SERIES_RE.match(text.strip().lstrip("-*• ").strip())
+    return (m.group(1) or m.group(2)).upper() if m else None
+
+
+def polite() -> None:
+    """Wait so that requests to comicsbox.it are at least MIN_GAP seconds apart, whoever makes them."""
+    global _last_request
+    with _gap_lock:
+        wait = _last_request + MIN_GAP - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_request = time.monotonic()
 
 
 def issue_url(code: str) -> str:
@@ -181,6 +207,7 @@ def client() -> httpx.Client:
 
 
 def fetch(code: str, http: httpx.Client) -> Issue:
+    polite()
     try:
         r = http.get(issue_url(code))
     except httpx.HTTPError as e:
@@ -195,6 +222,7 @@ def fetch(code: str, http: httpx.Client) -> Issue:
 def fetch_cover(src: str, http: httpx.Client) -> bytes:
     if not COVER_RE.match(src):
         raise ScrapeError(f"Unexpected cover path {src!r}.")
+    polite()
     try:
         r = http.get(BASE + src)
     except httpx.HTTPError as e:
@@ -202,3 +230,79 @@ def fetch_cover(src: str, http: httpx.Client) -> bytes:
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
         raise ScrapeError(f"Cover download failed (HTTP {r.status_code}).")
     return r.content
+
+
+# ---------- Series pages: a list of issues, 50 per page ----------
+
+
+@dataclass
+class SeriesRow:
+    code: str
+    number: str
+    title: str
+    date: str
+
+
+@dataclass
+class SeriesPage:
+    code: str
+    name: str
+    offset: int
+    last_offset: int  # offset of the last page (0 when there is only one)
+    catalogued: str = ""
+    rows: list[SeriesRow] = field(default_factory=list)
+
+    @property
+    def offsets(self) -> list[int]:
+        return list(range(0, self.last_offset + 1, PER_PAGE))
+
+
+def series_url(code: str, offset: int = 0) -> str:
+    return f"{BASE}/serie/{code}" if offset <= 0 else f"{BASE}/serie.php?serie={code}&limite={offset}"
+
+
+def parse_series(html: str, code: str, offset: int = 0) -> SeriesPage:
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.find(id="lista-table")
+    if not table:
+        raise ScrapeError("This page has no list of issues (wrong series code?).")
+    title = _text(soup.find("title"))
+    name = title.split("::")[0].strip() or code
+    offsets = [0]
+    for a in soup.select("#paginate a[href]"):
+        m = re.search(r"limite=(\d+)", a["href"])
+        if m:
+            offsets.append(int(m.group(1)))
+    catalogued = ""
+    for label in soup.find_all(class_="dettagli_corsivo"):
+        if "catalogati" in _text(label):
+            after = label.next_sibling
+            catalogued = " ".join(str(after).split()) if isinstance(after, NavigableString) else ""
+    page = SeriesPage(code=code, name=name, offset=offset, last_offset=max(offsets), catalogued=catalogued)
+    for tr in table.find_all("tr"):
+        cells = tr.find_all("td")
+        link = tr.find("a", href=re.compile(r"^/albo/"))
+        if len(cells) < 4 or not link:
+            continue
+        issue = link["href"].rsplit("/", 1)[-1]
+        if not CODE_RE.match(issue):
+            continue
+        name_cell, title_cell = _text(cells[1]), _text(cells[2])
+        page.rows.append(SeriesRow(
+            code=issue.upper(),
+            number=_text(cells[0]),
+            title=" – ".join(t for t in (name_cell, title_cell) if t),
+            date=_text(cells[3]),
+        ))
+    return page
+
+
+def fetch_series(code: str, offset: int, http: httpx.Client) -> SeriesPage:
+    polite()
+    try:
+        r = http.get(series_url(code, offset))
+    except httpx.HTTPError as e:
+        raise ScrapeError(f"comicsbox.it not reachable: {e}") from None
+    if r.status_code != 200:
+        raise ScrapeError(f"comicsbox.it answered HTTP {r.status_code}.")
+    return parse_series(r.text, code, offset)
