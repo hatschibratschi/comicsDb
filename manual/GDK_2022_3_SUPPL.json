@@ -1,0 +1,28 @@
+{
+  "code": "GDK_2022_3_SUPPL",
+  "series": "Il grande Diabolik",
+  "number": "3/2022 suppl.",
+  "subtitle": "Diabolik il Re del Terrore: il remake",
+  "publisher": "Astorina",
+  "date_raw": "11 Novembre 2022",
+  "date": "2022-11-01",
+  "url": "https://www.diabolik.it/lanews/remake-one-color",
+  "cover_url": "https://www.diabolik.it/uploads/image/remakecop1.jpg",
+  "cover_artist": "Giuseppe Palumbo",
+  "description": "Supplemento a Il Grande Diabolik n. 3/2022, per il sessantesimo anniversario di Diabolik. Nel 1962 Angela Giussani scrisse «Il re del terrore», il primo episodio della saga di Diabolik. Quarant'anni dopo quel racconto venne riscritto e ridisegnato in un remake, con una impostazione attualizzata ma assolutamente fedele alla trama originale. Qui riproposto in una nuova formula, arricchito da una delicata presenza di colore: i grigi sostituiti da sfumature di blu (e di rosso per le vignette in flashback). Volume in brossura, 159 pagine, 18×26 cm, 7,90 euro. Extra a pag. 156.",
+  "stories": [
+    {
+      "serie": "Il grande Diabolik",
+      "title": "Il re del terrore: il remake",
+      "synopsis": "Remake di Diabolik n. 1 (1962), già in Il Grande Diabolik n. 1/2004. Con prologo ed epilogo di Mario Gomboli, disegnati da Sergio e Paolo Zaniboni.",
+      "credits": [
+        {"name": "Angela Giussani", "role": "idea"},
+        {"name": "Alfredo Castelli", "role": "script"},
+        {"name": "Mario Gomboli", "role": "script"},
+        {"name": "Giuseppe Palumbo", "role": "art"},
+        {"name": "Sergio Zaniboni", "role": "art"},
+        {"name": "Paolo Zaniboni", "role": "art"}
+      ]
+    }
+  ]
+}
