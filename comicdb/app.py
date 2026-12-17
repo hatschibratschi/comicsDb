@@ -9,12 +9,12 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from comicdb import auth as passkeys
-from comicdb import export, scraper
+from comicdb import scraper
 from comicdb.db import DB, SORTS
 from comicdb.worker import Worker
 
@@ -142,15 +142,6 @@ def create_app(data_dir: str | Path | None = None, start_worker: bool = True) ->
         if not COVER_NAME.match(name) or not path.is_file():
             raise HTTPException(404)
         return FileResponse(path, headers={"Cache-Control": "private, max-age=2592000"})
-
-    @app.get("/export.zip")
-    def export_zip():
-        body = export.build_zip(db.issues(), covers)
-        return Response(
-            body,
-            media_type="application/zip",
-            headers={"Content-Disposition": 'attachment; filename="comicdb-obsidian.zip"'},
-        )
 
     return app
 

@@ -8,8 +8,6 @@ the issue (title, credits, synopsis) in SQLite.
 - Browse the covers, search (title, author, series, notes), filter by series, sort by number, date or when added.
 - Collections (e.g. *Diabolik Magnum*) list each story with its own credits.
 - Your own notes per issue, "download again", delete.
-- **⇩ Obsidian** downloads everything as a zip in the old vault layout (`Bibliothek/<serie>/<title>_<vol>.md`
-  with only YAML front matter + `Bibliothek/images/cover/…`), for Obsidian Bases.
 
 Live at https://comicdb.178-104-161-250.sslip.io (passkey login). This replaces the earlier R script
 (`_source.R` / `overview.qmd`, see git history), which wrote the Markdown files straight into the vault.

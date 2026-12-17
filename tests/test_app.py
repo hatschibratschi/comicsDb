@@ -1,8 +1,5 @@
-import io
-import zipfile
 from pathlib import Path
 
-import yaml
 from fastapi.testclient import TestClient
 
 from comicdb import scraper
@@ -59,23 +56,6 @@ def test_notes_delete(tmp_path, monkeypatch):
     c.post("/issue/DIABOLIK_566/delete")
     assert db.issue("DIABOLIK_566") is None
     assert not (tmp_path / "covers" / "DIABOLIK_566.jpg").exists()
-
-
-def test_export(tmp_path, monkeypatch):
-    app, db = make(tmp_path, monkeypatch)
-    z = zipfile.ZipFile(io.BytesIO(TestClient(app).get("/export.zip").content))
-    names = z.namelist()
-    assert "Bibliothek/Diabolik/Lo strangolatore_13.md" in names
-    assert "Bibliothek/images/cover/DMAS_013.jpg" in names
-    text = z.read("Bibliothek/Diabolik/Lo strangolatore_13.md").decode()
-    props = yaml.safe_load(text.split("---")[1])
-    assert props["serie"] == "Diabolik" and props["series"] == "Diabolik Magnum"
-    assert props["collection"] == "Serial killer" and props["vol"] == "13"
-    assert str(props["date"]) == "2025-06-01" and props["editor"] == "Astorina"
-    assert props["image"] == "Bibliothek/images/cover/DMAS_013.jpg"
-    assert props["script"] and props["art"]
-    single = yaml.safe_load(z.read("Bibliothek/Diabolik/Realtà simulata_566.md").decode().split("---")[1])
-    assert single["collection"] == ""
 
 
 def test_login_required(tmp_path, monkeypatch, capsys):
