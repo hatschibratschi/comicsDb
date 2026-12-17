@@ -76,11 +76,10 @@ def normalize(text: str) -> str | None:
     if not text:
         return None
     m = URL_RE.match(text)
-    if m:
-        return m.group(1).upper()
-    if CODE_RE.match(text) and "_" in text:
-        return text.upper()
-    return None
+    code = m.group(1).upper() if m else text.upper() if CODE_RE.match(text) and "_" in text else None
+    if code and code.startswith("MANUAL_"):  # entered by hand (comicdb.manual), not a comicsbox issue
+        return None
+    return code
 
 
 def normalize_series(text: str) -> str | None:

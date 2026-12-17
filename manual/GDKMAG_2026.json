@@ -1,0 +1,51 @@
+{
+  "code": "GDKMAG_2026",
+  "series": "Il grande Diabolik Magnum",
+  "number": "2026",
+  "subtitle": "Il nemico, la taglia e lo scontro",
+  "publisher": "Astorina",
+  "date_raw": "23 Maggio 2026",
+  "date": "2026-05-01",
+  "url": "https://www.diabolik.it/pubblicazione/Il-grande-diabolik-magnum-2026",
+  "cover_url": "https://www.diabolikclub.it/images/VolumiGr/MagnumGr2.jpg",
+  "cover_artist": "Riccardo Nunziati",
+  "description": "Tre memorabili episodi del Grande Diabolik, in versione riveduta e corretta: un vecchio nemico che torna dal passato in cerca di vendetta, una taglia sulla testa del Re del Terrore e una serie imprevedibile di eventi che porta Diabolik a uno scontro violento con Eva Kant. Volume in brossura, 512 pagine, 16,5×21 cm, con il racconto breve «Il Colpo Perduto», un'introduzione di Andrea Agati e un segnalibro lenticolare di Eva Kant.",
+  "stories": [
+    {
+      "serie": "Il grande Diabolik",
+      "title": "Il nemico ritrovato",
+      "synopsis": "Il Grande Diabolik 2001 (n. 5).",
+      "credits": [
+        {"name": "Mario Gomboli", "role": "script"},
+        {"name": "Tito Faraci", "role": "script"},
+        {"name": "Patricia Martinelli", "role": "script"},
+        {"name": "Sergio Zaniboni", "role": "art"},
+        {"name": "Paolo Zaniboni", "role": "art"}
+      ]
+    },
+    {
+      "serie": "Il grande Diabolik",
+      "title": "Per la testa di Diabolik",
+      "synopsis": "Il Grande Diabolik 2003 (n. 8). Da un'idea di M. Cortini.",
+      "credits": [
+        {"name": "Mario Gomboli", "role": "script"},
+        {"name": "M. Cortini", "role": "idea"},
+        {"name": "Patricia Martinelli", "role": "script"},
+        {"name": "Emanuele Barison", "role": "art"},
+        {"name": "Pierluigi Cerveglieri", "role": "art"}
+      ]
+    },
+    {
+      "serie": "Il grande Diabolik",
+      "title": "Diabolik contro Eva",
+      "synopsis": "Il Grande Diabolik 2/2007.",
+      "credits": [
+        {"name": "Tito Faraci", "role": "script"},
+        {"name": "G. Corbetta", "role": "script"},
+        {"name": "Patricia Martinelli", "role": "script"},
+        {"name": "Emanuele Barison", "role": "art"},
+        {"name": "Pierluigi Cerveglieri", "role": "art"}
+      ]
+    }
+  ]
+}

@@ -11,7 +11,8 @@
     <h1>{{ issue.series }}{% if issue.number %} <span class="num">#{{ issue.number }}</span>{% endif %}</h1>
     {% if issue.subtitle %}<p class="subtitle">{{ issue.subtitle }}</p>{% endif %}
     <p class="facts">{{ issue.publisher }}{% if issue.date_raw %} · {{ issue.date_raw }}{% endif %}
-      · <a href="{{ issue.url }}" target="_blank" rel="noopener">comicsbox.it ↗</a></p>
+      {% if issue.code.startswith("MANUAL_") %}· entered by hand{% if issue.url %} · <a href="{{ issue.url }}" target="_blank" rel="noopener">source ↗</a>{% endif %}
+      {% else %}· <a href="{{ issue.url }}" target="_blank" rel="noopener">comicsbox.it ↗</a>{% endif %}</p>
     {% if issue.description %}<p class="desc">{{ issue.description }}</p>{% endif %}
 
     {% for s in issue.stories %}
@@ -34,7 +35,7 @@
     </form>
 
     <div class="actions">
-      <form method="post" action="/issue/{{ issue.code }}/refresh"><button class="plain">↻ Download again</button></form>
+      {% if not issue.code.startswith("MANUAL_") %}<form method="post" action="/issue/{{ issue.code }}/refresh"><button class="plain">↻ Download again</button></form>{% endif %}
       <form method="post" action="/issue/{{ issue.code }}/delete" onsubmit="return confirm('Delete {{ issue.series }} #{{ issue.number }} from the collection?')">
         <button class="plain danger">Delete</button></form>
     </div>

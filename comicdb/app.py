@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from comicdb import auth as passkeys
-from comicdb import scraper
+from comicdb import manual, scraper
 from comicdb.db import DB, SORTS
 from comicdb.worker import Worker
 
@@ -113,6 +113,8 @@ def create_app(data_dir: str | Path | None = None, start_worker: bool = True) ->
 
     @app.post("/issue/{code}/refresh")
     def refresh(code: str):
+        if manual.is_manual(code):
+            return back(f"/issue/{code}", "Entered by hand: change its JSON file and run comicdb-admin import again.")
         if db.has_issue(code):
             db.enqueue(code)
             worker.wake.set()
