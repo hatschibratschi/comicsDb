@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="filters" method="get" action="/">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search title, author, series, notes…" aria-label="Search">
+  <select name="serie" aria-label="Series" onchange="this.form.submit()">
+    <option value="">All series ({{ total }})</option>
+    {% for name, n in series %}<option value="{{ name }}" {% if name == serie %}selected{% endif %}>{{ name }} ({{ n }})</option>{% endfor %}
+  </select>
+  <select name="sort" aria-label="Sort" onchange="this.form.submit()">
+    <option value="series" {% if sort == "series" %}selected{% endif %}>By series &amp; number</option>
+    <option value="date" {% if sort == "date" %}selected{% endif %}>Newest release first</option>
+    <option value="added" {% if sort == "added" %}selected{% endif %}>Recently added</option>
+  </select>
+  <button>Search</button>
+  {% if q or serie %}<a href="/?sort={{ sort }}">Clear</a>{% endif %}
+</form>
+
+{% if not issues %}
+  {% if total %}<p class="empty">Nothing matches.</p>
+  {% else %}<p class="empty">The collection is empty. <a href="/add">Add comicsbox.it links</a> to start.</p>{% endif %}
+{% else %}
+<p class="count">{{ issues | length }} issue{{ "s" if issues | length != 1 }}</p>
+<ul class="grid">
+  {% for i in issues %}
+  <li>
+    <a class="card" href="/issue/{{ i.code }}">
+      {% if i.cover_file %}<img loading="lazy" src="/covers/{{ i.cover_file }}" alt="">{% else %}<div class="nocover">{{ i.series }}</div>{% endif %}
+      <div class="meta">
+        <strong>{{ i.series }}{% if i.number %} #{{ i.number }}{% endif %}</strong>
+        {% if i.stories | length > 1 %}
+          <span>{{ i.subtitle }} <small>({{ i.stories | length }} stories)</small></span>
+        {% elif i.stories %}
+          <span>{{ i.stories[0].title }}</span>
+        {% endif %}
+        <small>{{ i.date_raw }}</small>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+# Additions for the server (hub), used together with compose.yaml. Put this into .env on the server:
+#
+#   COMPOSE_FILE=compose.yaml:compose.server.yaml
+#   COMICDB_ORIGIN=https://comicdb.178-104-161-250.sslip.io
+#   NEXTCLOUD_SHARE_URL=...            # for scripts/backup.sh
+#
+# Caddy (project /opt/caddy, network `caddy`) serves the app over HTTPS as comicdb:7880.
+services:
+  comicdb:
+    ports: !reset []
+    networks:
+      - caddy
+
+networks:
+  caddy:
+    external: true
+    name: ${CADDY_NETWORK:-caddy}

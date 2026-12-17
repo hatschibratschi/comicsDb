@@ -1,0 +1,14 @@
+services:
+  comicdb:
+    build: .
+    image: comicdb:latest
+    container_name: comicdb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7880:7880"
+    volumes:
+      # SQLite database (comicdb.db), covers/ and auth/ (passkeys, session secret).
+      - ./data:/data
+    environment:
+      # Public address → passkey login for the whole app. Empty: no login (local only!).
+      COMICDB_ORIGIN: ${COMICDB_ORIGIN:-}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Add · comicdb{% endblock %}
+{% block content %}
+<h1>Add comics</h1>
+<p>Paste comicsbox.it issue links or codes, one or many (lines, spaces or a Markdown list all work), e.g.
+<code>https://www.comicsbox.it/albo/DIABOLIK_566</code> or <code>DMAS_013</code>.
+They are downloaded in the background, gently: one issue every few seconds, so comicsbox.it isn't stressed.</p>
+<form method="post" action="/add">
+  <textarea name="urls" rows="10" required autofocus placeholder="https://www.comicsbox.it/albo/…"></textarea>
+  <button>Add</button>
+</form>
+{% endblock %}

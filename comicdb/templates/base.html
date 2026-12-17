@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+{% if queue | selectattr("status", "equalto", "pending") | list %}<meta http-equiv="refresh" content="5">{% endif %}
+<title>{% block title %}comicdb{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">📚 comicdb</a>
+  <nav>
+    <a href="/add">＋ Add</a>
+    <a href="/export.zip" title="Download all comics as Obsidian notes">⇩ Obsidian</a>
+    {% if login %}<a href="/passkeys" title="Passkeys">🔑</a>{% endif %}
+  </nav>
+</header>
+<main>
+{% if msg %}<p class="flash">{{ msg }}</p>{% endif %}
+{% if queue %}
+<section class="queue">
+  {% for item in queue %}
+  <div class="qitem {{ item.status }}">
+    <span>{% if item.status == "pending" %}⏳{% else %}⚠️{% endif %} <code>{{ item.code }}</code>
+      {% if item.error %}<small>{{ item.error }}</small>{% endif %}</span>
+    {% if item.status == "error" %}
+    <form method="post" action="/queue/{{ item.code }}/retry"><button class="plain small">Retry</button></form>
+    {% endif %}
+    <form method="post" action="/queue/{{ item.code }}/remove"><button class="plain small" title="Remove from queue">✕</button></form>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

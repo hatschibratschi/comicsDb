@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.series }} #{{ issue.number }} · comicdb{% endblock %}
+{% block content %}
+<p><a href="/">← Collection</a></p>
+<article class="issue">
+  <div class="cover">
+    {% if issue.cover_file %}<img src="/covers/{{ issue.cover_file }}" alt="Cover of {{ issue.series }} #{{ issue.number }}">{% endif %}
+    {% if issue.cover_artist %}<small>Cover by {{ issue.cover_artist }}</small>{% endif %}
+  </div>
+  <div class="body">
+    <h1>{{ issue.series }}{% if issue.number %} <span class="num">#{{ issue.number }}</span>{% endif %}</h1>
+    {% if issue.subtitle %}<p class="subtitle">{{ issue.subtitle }}</p>{% endif %}
+    <p class="facts">{{ issue.publisher }}{% if issue.date_raw %} · {{ issue.date_raw }}{% endif %}
+      · <a href="{{ issue.url }}" target="_blank" rel="noopener">comicsbox.it ↗</a></p>
+    {% if issue.description %}<p class="desc">{{ issue.description }}</p>{% endif %}
+
+    {% for s in issue.stories %}
+    <section class="story">
+      <h2>{{ s.title }}{% if issue.stories | length > 1 %} <small>· <a href="/?serie={{ s.serie | urlencode }}">{{ s.serie }}</a></small>{% endif %}</h2>
+      {% if s.credits %}
+      <p class="credits">
+        {% for c in s.credits %}<a href="/?q={{ c.name | urlencode }}">{{ c.name }}</a>{% if c.role %} <small>({{ c.role }})</small>{% endif %}{{ ", " if not loop.last }}{% endfor %}
+      </p>
+      {% endif %}
+      {% if s.synopsis %}<p>{{ s.synopsis }}</p>{% endif %}
+      {% if s.pages %}<p><small>{{ s.pages }} pages</small></p>{% endif %}
+    </section>
+    {% endfor %}
+
+    <form class="notes" method="post" action="/issue/{{ issue.code }}/notes">
+      <label for="notes">My notes</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Read? Where is it? Condition…">{{ issue.notes }}</textarea>
+      <button>Save notes</button>
+    </form>
+
+    <div class="actions">
+      <form method="post" action="/issue/{{ issue.code }}/refresh"><button class="plain">↻ Download again</button></form>
+      <form method="post" action="/issue/{{ issue.code }}/delete" onsubmit="return confirm('Delete {{ issue.series }} #{{ issue.number }} from the collection?')">
+        <button class="plain danger">Delete</button></form>
+    </div>
+    <p><small>Code {{ issue.code }} · added {{ issue.added_at[:10] }} · updated {{ issue.updated_at[:10] }}</small></p>
+  </div>
+</article>
+{% endblock %}

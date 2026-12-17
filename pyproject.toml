@@ -1,0 +1,31 @@
+[project]
+name = "comicdb"
+version = "0.1.0"
+description = "Personal comics collection built from comicsbox.it issue pages"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.20",
+    "webauthn>=2.5",
+    "httpx>=0.28",
+    "beautifulsoup4>=4.13",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+comicdb = "comicdb.app:main"
+comicdb-admin = "comicdb.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
