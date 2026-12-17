@@ -55,7 +55,7 @@ case "$status" in
 esac
 
 # Keep the newest $keep backups; the dated names sort oldest first.
-keep=40
+keep=10
 nc -X PROPFIND -H 'Depth: 1' "$dav/" \
   | grep -oE 'comicdb-[0-9]{8}-[0-9]{4}\.tar\.gz' | sort -u \
   | awk -v keep="$keep" '{ f[NR] = $0 } END { for (i = 1; i <= NR - keep; i++) print f[i] }' \

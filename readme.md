@@ -38,4 +38,4 @@ NEXTCLOUD_SHARE_URL=...
 then `docker compose up -d --build`, and a Caddy block `reverse_proxy comicdb:7880`.
 First passkey: `docker compose logs comicdb | grep setup=` and open the link. More passkeys under 🔑.
 Deploy updates: `git pull --ff-only && docker compose up -d --build`.
-Backup: `scripts/backup.sh` (cron 03:55) uploads the database + covers to the Nextcloud share, keeps 40.
+Backup: `scripts/backup.sh` (cron 03:55) uploads the database + covers to the Nextcloud share, keeps 10.
